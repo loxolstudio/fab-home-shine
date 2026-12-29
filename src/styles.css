@@ -63,8 +63,13 @@
   --color-sky-soft: var(--sky-soft);
   --color-whatsapp: var(--whatsapp);
   --color-whatsapp-foreground: var(--whatsapp-foreground);
-  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-obsidian: var(--obsidian);
+  --color-obsidian-raised: var(--obsidian-raised);
+  --color-obsidian-foreground: var(--obsidian-foreground);
+  --color-obsidian-muted: var(--obsidian-muted);
+  --font-display: "Syne", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -82,22 +87,28 @@
 
 :root {
   --radius: 0.625rem;
-  --background: oklch(0.985 0 0);
-  --foreground: oklch(0.208 0.042 265.755);
+  --background: oklch(0.975 0.004 255);
+  --foreground: oklch(0.145 0.02 262);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.208 0.042 265.755);
+  --card-foreground: oklch(0.145 0.02 262);
   --popover: var(--card);
   --popover-foreground: var(--card-foreground);
-  --primary: oklch(0.588 0.158 241.966);
-  --primary-foreground: oklch(1 0 0);
+  --primary: oklch(0.685 0.169 237.323);
+  --primary-foreground: oklch(0.145 0.02 262);
   --primary-deep: oklch(0.5 0.134 242.749);
   --sky-soft: oklch(0.951 0.026 236.824);
+  --obsidian: oklch(0.145 0.02 262);
+  --obsidian-raised: oklch(0.2 0.025 262);
+  --obsidian-foreground: oklch(0.97 0.005 255);
+  --obsidian-muted: oklch(0.78 0.02 255);
   --whatsapp: oklch(0.696 0.17 162.48);
-  --whatsapp-foreground: oklch(0.208 0.042 265.755);
-  --gradient-hero: linear-gradient(90deg, var(--background) 0%, color-mix(in oklab, var(--background) 55%, transparent) 16%, transparent 42%);
-  --gradient-sky: linear-gradient(180deg, color-mix(in oklab, var(--sky-soft) 70%, var(--background)) 0%, var(--background) 100%);
-  --shadow-glass: 0 1px 0 0 oklch(1 0 0 / 80%) inset, 0 18px 40px -22px color-mix(in oklab, var(--foreground) 28%, transparent);
-  --shadow-lift: 0 24px 60px -28px color-mix(in oklab, var(--primary) 55%, transparent);
+  --whatsapp-foreground: oklch(0.145 0.02 262);
+  --gradient-hero-veil: linear-gradient(90deg, var(--obsidian) 0%, color-mix(in oklab, var(--obsidian) 78%, transparent) 38%, transparent 72%);
+  --gradient-hero-fade: linear-gradient(180deg, transparent 0%, color-mix(in oklab, var(--background) 22%, transparent) 55%, var(--background) 100%);
+  --gradient-ink: linear-gradient(180deg, transparent 0%, color-mix(in oklab, var(--obsidian) 55%, transparent) 45%, color-mix(in oklab, var(--obsidian) 94%, transparent) 100%);
+  --gradient-shine: linear-gradient(100deg, var(--obsidian-foreground) 0%, var(--primary) 55%, var(--obsidian-foreground) 100%);
+  --shadow-glass: 0 1px 0 0 oklch(1 0 0 / 80%) inset, 0 24px 48px -28px color-mix(in oklab, var(--foreground) 35%, transparent);
+  --shadow-lift: 0 40px 80px -40px color-mix(in oklab, var(--primary) 60%, transparent);
   --secondary: oklch(0.968 0.007 247.896);
   --secondary-foreground: oklch(0.208 0.042 265.755);
   --muted: oklch(0.968 0.007 247.896);
@@ -108,7 +119,7 @@
   --destructive-foreground: oklch(0.984 0.003 247.858);
   --border: oklch(0.929 0.013 255.508);
   --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.588 0.158 241.966);
+  --ring: oklch(0.685 0.169 237.323);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -181,7 +192,7 @@
   h2,
   h3 {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.03em;
   }
 }
 
@@ -190,4 +201,24 @@
   backdrop-filter: blur(18px) saturate(1.4);
   border: 1px solid color-mix(in oklab, var(--foreground) 9%, transparent);
   box-shadow: var(--shadow-glass);
+}
+
+@utility glass-dark {
+  background-color: color-mix(in oklab, var(--obsidian-foreground) 7%, transparent);
+  backdrop-filter: blur(18px) saturate(1.4);
+  border: 1px solid color-mix(in oklab, var(--obsidian-foreground) 16%, transparent);
+}
+
+@utility text-shine {
+  background-image: var(--gradient-shine);
+  background-clip: text;
+  color: transparent;
+}
+
+@utility tag {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }

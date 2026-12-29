@@ -16,12 +16,12 @@ export function LogoMark({ className }: { className?: string }) {
         rx="6"
         fill="none"
         strokeWidth="4"
-        className="stroke-primary-foreground"
+        className="stroke-obsidian"
       />
-      <path d="M32 15v34M15 32h34" strokeWidth="4" className="stroke-primary-foreground" />
+      <path d="M32 15v34M15 32h34" strokeWidth="4" className="stroke-obsidian" />
       <path
         d="M45 9l1.8 5.2L52 16l-5.2 1.8L45 23l-1.8-5.2L38 16l5.2-1.8z"
-        className="fill-primary-foreground"
+        className="fill-obsidian"
       />
     </svg>
   );
@@ -41,7 +41,7 @@ export function WhatsAppIcon({ className }: { className?: string }) {
 }
 
 const ctaBase =
-  "inline-flex whitespace-nowrap items-center justify-center gap-2.5 rounded-full font-semibold transition duration-200 focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.98]";
+  "inline-flex whitespace-nowrap items-center justify-center gap-2.5 rounded-full font-semibold transition duration-200 focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-offset-0 active:scale-[0.98]";
 
 const sizes = {
   md: "h-11 px-5 text-sm",
@@ -63,13 +63,13 @@ export function WhatsAppButton({ size = "lg", className, children, ...props }: C
       className={cn(
         ctaBase,
         sizes[size],
-        "bg-whatsapp text-whatsapp-foreground shadow-[0_14px_30px_-14px_var(--whatsapp)] hover:brightness-105 hover:-translate-y-0.5",
+        "bg-whatsapp text-whatsapp-foreground shadow-[0_16px_36px_-16px_var(--whatsapp)] hover:-translate-y-0.5 hover:brightness-110",
         className,
       )}
       {...props}
     >
       <WhatsAppIcon />
-      {children ?? "Get a Free WhatsApp Quote"}
+      {children ?? "WhatsApp Free Quote"}
     </a>
   );
 }
@@ -78,7 +78,7 @@ export function CallButton({
   size = "lg",
   className,
   children,
-  tone = "light",
+  tone = "dark",
   ...props
 }: CtaProps & { tone?: "light" | "dark" }) {
   return (
@@ -88,8 +88,8 @@ export function CallButton({
         ctaBase,
         sizes[size],
         tone === "light"
-          ? "glass text-foreground hover:border-primary hover:text-primary-deep"
-          : "border border-background/25 bg-background/10 text-background hover:bg-background/20",
+          ? "border border-border bg-card text-foreground hover:border-primary"
+          : "glass-dark text-obsidian-foreground hover:border-primary",
         className,
       )}
       {...props}

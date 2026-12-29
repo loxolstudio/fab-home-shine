@@ -1,10 +1,10 @@
-import { createFileRoute } from "@tanstack/react-router";
-
+import { createFileRoute } from '@tanstack/react-router'
 import {
   AreasAndContact,
   Hero,
-  HowItWorks,
-  Packages,
+  MobileActionBar,
+  Pricing,
+  Proof,
   Services,
   SiteHeader,
   TrustStrip,
@@ -12,7 +12,7 @@ import {
 
 const title = "FAB Windows & Gutters | Window, Gutter & Driveway Cleaning in Bilston";
 const description =
-  "5-star window, gutter and driveway cleaning across Bilston & the West Midlands. Get a free, no-obligation quote on WhatsApp in seconds.";
+  "Streak-free window, gutter and driveway restoration across Bilston, Coseley, Wolverhampton & Walsall. Get a free WhatsApp quote.";
 
 // The home route ships no og:image, so serve-time hosting can inject the
 // project's social preview (explicit og:image or latest screenshot).
@@ -36,12 +36,13 @@ function Index() {
       <SiteHeader />
       <main>
         <Hero />
-        <Services />
-        <HowItWorks />
-        <Packages />
         <TrustStrip />
+        <Services />
+        <Proof />
+        <Pricing />
       </main>
       <AreasAndContact />
+      <MobileActionBar />
     </div>
   );
 }
