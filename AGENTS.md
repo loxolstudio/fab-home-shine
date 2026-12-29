@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Business facts (contact details, areas, prices) live in `src/lib/business.ts`; components read from it. Why: one place to change a number or price.
+- Homepage sections live in `src/components/home/` and are composed in `src/routes/index.tsx`. Why: the site is a single page.
+- Images are CDN assets referenced through `src/assets/*.asset.json` pointers. Why: keeps media out of the repo.
