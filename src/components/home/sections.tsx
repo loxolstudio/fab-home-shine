@@ -17,6 +17,7 @@ import {
 import driveway from "@/assets/driveway.jpg.asset.json";
 import gutters from "@/assets/gutters.jpg.asset.json";
 import hero from "@/assets/hero.jpg.asset.json";
+import heroLoop from "@/assets/home-loop.mp4.asset.json";
 import roofline from "@/assets/roofline.jpg.asset.json";
 import windows from "@/assets/windows.jpg.asset.json";
 import { business, fullMonty, windowPackages } from "@/lib/business";
@@ -126,6 +127,17 @@ export function Hero() {
             fetchPriority="high"
             decoding="async"
             className="h-full w-full object-cover object-[70%_center] lg:object-right"
+          />
+          <video
+            src={heroLoop.url}
+            poster={hero.url}
+            autoPlay
+            muted
+            loop
+            playsInline
+            aria-hidden="true"
+            tabIndex={-1}
+            className="absolute inset-0 h-full w-full object-cover object-[70%_center] motion-reduce:hidden lg:object-right"
           />
           <div
             className="absolute inset-0 hidden lg:block"
